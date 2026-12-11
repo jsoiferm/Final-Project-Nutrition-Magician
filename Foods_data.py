@@ -28,7 +28,7 @@ def read_and_store_data():
                 dinner_array.append(food_object)
             elif food_type == 'Dessert':
                 dessert_array.append(food_object)
-            elif food_type == 'Snack':
+            else:
                 snack_array.append(food_object)
     return breakfast_array, lunch_array, dinner_array, dessert_array, snack_array # not sure how many indents this should have
 
