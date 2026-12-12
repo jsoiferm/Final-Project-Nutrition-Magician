@@ -92,7 +92,8 @@ class Food:
     """
     A class representing a single food. Attributes: Caloric Value, Fat, Saturated Fat, Carbohydrates, Sugar, Protein, Dietary Fiber, Cholesterol, Sodium, and meal_type (Breakfast, Lunch, Dinner, Dessert, or Snack). Methods: __init__, __str__, getters for each nutritional value, get_meal_type
     """
-    def __init__(self, caloric_value, fat, saturated_fat, carbohydrates, sugar, protein, dietary_fiber, cholesterol, sodium, meal_type):
+    def __init__(self, food_name, meal_type, caloric_value, fat, saturated_fat, carbohydrates, sugar, protein, dietary_fiber, cholesterol, sodium):
+        self.name = food_name
         self.caloric_value = caloric_value
         self.fat = fat
         self.saturated_fat = saturated_fat
