@@ -1,29 +1,36 @@
 import pandas as pd
+from collections import defaultdict
+import csv
 
 def read_and_store_data():
     """"
     Reads the data from the CSV and returns a Breakfast, Lunch, Dinner, Dessert, and Snack array of Food objects. 
     """
-    with open('food_data.csv', newline='') as csvfile:
-        fooddoc = pd.read_csv(csvfile)
+    columns = defaultdict(list)
+    with open('food_data.csv', 'r') as csvfile:
+        fooddoc = csv.reader(csvfile, delimiter = ",")
+        next(csvfile, None)
+
         breakfast_array = []
         lunch_array = []
         dinner_array = []
         dessert_array = []
         snack_array = []
-        for row in fooddoc: # change row names as needed these are just default names
-            food_name = row['food']
-            food_type = row['type']
+        for row in fooddoc:
+            for i in range(len(row)):
+                columns[i].append(row[i])
+            food_name = columns[0] # change rows to columns
+            food_type = columns[1]
 
-            calories = int(row['Caloric Value'])
-            fat = float(row['Fat']) # nova reference
-            saturated_fat = float(row['Saturated Fats'])
-            carbs = float(row['Carbohydrates'])
-            sugar = float(row['Sugars'])
-            protein = float(row['Protein'])
-            dietary_fiber = float(row['Dietary Fiber'])
-            cholesterol = float(row['Cholesterol'])
-            sodium = float(row['Sodium'])
+            calories = str(columns[2])
+            fat = str(columns[3]) # nova reference
+            saturated_fat = str(columns[4])
+            carbs = str(columns[7])
+            sugar = str(columns[8])
+            protein = str(columns[9])
+            dietary_fiber = str(columns[10])
+            cholesterol = str(columns[11])
+            sodium = str(columns[12])
 
             food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
             if food_type == 'Breakfast':
@@ -45,6 +52,6 @@ def food_exists():
     """
     pass
 
-# foods = read_and_store_data()
-# for food in foods:
-#     print(food)
+foods = read_and_store_data()
+for food in foods:
+    print(food)
