@@ -2,56 +2,56 @@ import pandas as pd
 from collections import defaultdict
 import csv
 
+breakfast_array = []
+lunch_array = []
+dinner_array = []
+dessert_array = []
+snack_array = []
+
 def read_and_store_data():
     """"
     Reads the data from the CSV and returns a Breakfast, Lunch, Dinner, Dessert, and Snack array of Food objects. 
     """
-    columns = defaultdict(list)
-    with open('food_data.csv', 'r') as csvfile:
-        fooddoc = csv.reader(csvfile, delimiter = ",")
-        next(csvfile, None)
+    fooddoc = pd.read_csv('food_data.csv')
+    global breakfast_array
+    global lunch_array
+    global dinner_array 
+    global dessert_array
+    global snack_array
+    
+    for i in range(fooddoc.shape[0]):
+        food_name = str(fooddoc.iloc[i, 0])
+        food_type = str(fooddoc.iloc[i, 1])
+        calories = str(fooddoc.iloc[i, 2])
+        fat = str(fooddoc.iloc[i, 3])
+        saturated_fat = str(fooddoc.iloc[i, 4])
+        carbs = str(fooddoc.iloc[i, 7])
+        sugar = str(fooddoc.iloc[i, 8])
+        protein = str(fooddoc.iloc[i, 9])
+        dietary_fiber = str(fooddoc.iloc[i, 10])
+        cholesterol = str(fooddoc.iloc[i, 11])
+        sodium = str(fooddoc.iloc[i, 12])
+        food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
+        if food_type == 'Breakfast':
+            breakfast_array.append(food_object)
+        elif food_type == 'Lunch':
+            lunch_array.append(food_object)
+        elif food_type == 'Dinner':
+            dinner_array.append(food_object)
+        elif food_type == 'Dessert':
+            dessert_array.append(food_object)
+        else:
+            snack_array.append(food_object)
+    return
 
-        breakfast_array = []
-        lunch_array = []
-        dinner_array = []
-        dessert_array = []
-        snack_array = []
-        for row in fooddoc:
-            for i in range(len(row)):
-                columns[i].append(row[i])
-            food_name = columns[0] # change rows to columns
-            food_type = columns[1]
-
-            calories = str(columns[2])
-            fat = str(columns[3]) # nova reference
-            saturated_fat = str(columns[4])
-            carbs = str(columns[7])
-            sugar = str(columns[8])
-            protein = str(columns[9])
-            dietary_fiber = str(columns[10])
-            cholesterol = str(columns[11])
-            sodium = str(columns[12])
-
-            food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
-            if food_type == 'Breakfast':
-                breakfast_array.append(food_object)
-            elif food_type == 'Lunch':
-                lunch_array.append(food_object)
-            elif food_type == 'Dinner':
-                dinner_array.append(food_object)
-            elif food_type == 'Dessert':
-                dessert_array.append(food_object)
-            else:
-                snack_array.append(food_object)
-
-    return breakfast_array, lunch_array, dinner_array, dessert_array, snack_array
-
-def food_exists():
+def food_exists(food):
     """"
     Method for looking up whether a food exists in any of the five arrays. Returns a boolean. 
     """
-    pass
-
-foods = read_and_store_data()
-for food in foods:
-    print(food)
+    global breakfast_array
+    global lunch_array
+    global dinner_array 
+    global dessert_array
+    global snack_array
+    food = str.lower(food)
+    return food in breakfast_array or food in lunch_array or food in dinner_array or food in dessert_array or food in snack_array
