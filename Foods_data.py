@@ -1,6 +1,4 @@
 import pandas as pd
-from collections import defaultdict
-import csv
 
 breakfast_array = []
 lunch_array = []
@@ -32,6 +30,7 @@ def read_and_store_data():
         cholesterol = str(fooddoc.iloc[i, 11])
         sodium = str(fooddoc.iloc[i, 12])
         food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
+        
         if food_type == 'Breakfast':
             breakfast_array.append(food_object)
         elif food_type == 'Lunch':
