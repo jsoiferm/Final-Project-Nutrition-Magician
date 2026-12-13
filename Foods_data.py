@@ -10,38 +10,41 @@ def read_and_store_data():
     """"
     Reads the data from the CSV and returns a Breakfast, Lunch, Dinner, Dessert, and Snack array of Food objects. 
     """
-    fooddoc = pd.read_csv('food_data.csv')
-    global breakfast_array
-    global lunch_array
-    global dinner_array 
-    global dessert_array
-    global snack_array
-    
-    for i in range(fooddoc.shape[0]):
-        food_name = str(fooddoc.iloc[i, 0])
-        food_type = str(fooddoc.iloc[i, 1])
-        calories = str(fooddoc.iloc[i, 2])
-        fat = str(fooddoc.iloc[i, 3])
-        saturated_fat = str(fooddoc.iloc[i, 4])
-        carbs = str(fooddoc.iloc[i, 7])
-        sugar = str(fooddoc.iloc[i, 8])
-        protein = str(fooddoc.iloc[i, 9])
-        dietary_fiber = str(fooddoc.iloc[i, 10])
-        cholesterol = str(fooddoc.iloc[i, 11])
-        sodium = str(fooddoc.iloc[i, 12])
-        food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
+    try:
+        fooddoc = pd.read_csv('food_data.csv')
+        global breakfast_array
+        global lunch_array
+        global dinner_array 
+        global dessert_array
+        global snack_array
         
-        if food_type == 'Breakfast':
-            breakfast_array.append(food_object)
-        elif food_type == 'Lunch':
-            lunch_array.append(food_object)
-        elif food_type == 'Dinner':
-            dinner_array.append(food_object)
-        elif food_type == 'Dessert':
-            dessert_array.append(food_object)
-        else:
-            snack_array.append(food_object)
-    return
+        for i in range(fooddoc.shape[0]):
+            food_name = str(fooddoc.iloc[i, 0])
+            food_type = str(fooddoc.iloc[i, 1])
+            calories = str(fooddoc.iloc[i, 2])
+            fat = str(fooddoc.iloc[i, 3])
+            saturated_fat = str(fooddoc.iloc[i, 4])
+            carbs = str(fooddoc.iloc[i, 7])
+            sugar = str(fooddoc.iloc[i, 8])
+            protein = str(fooddoc.iloc[i, 9])
+            dietary_fiber = str(fooddoc.iloc[i, 10])
+            cholesterol = str(fooddoc.iloc[i, 11])
+            sodium = str(fooddoc.iloc[i, 12])
+            food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
+            
+            if food_type == 'Breakfast':
+                breakfast_array.append(food_object)
+            elif food_type == 'Lunch':
+                lunch_array.append(food_object)
+            elif food_type == 'Dinner':
+                dinner_array.append(food_object)
+            elif food_type == 'Dessert':
+                dessert_array.append(food_object)
+            else:
+                snack_array.append(food_object)
+        return
+    except FileNotFoundError as e:
+        print("Error: ", e)
 
 def food_exists(food):
     """"
