@@ -1,9 +1,24 @@
 import Foods_data
 import Classes
-def filter_meal():
+def filter_meal(arr, need):
     """
-    method that filters through the specified array (Breakfast, Lunch, Dinner, Dessert, Snack) based on the user’s specified nutritional needs. The user will be able to choose between the Low, Medium, High, or No Preferences ranges for Caloric Value, Fat, Saturated Fat, Carbohydrates, Sugar, Protein, Dietary Fiber, Cholesterol, and Sodium (we will need to decide what these ranges are). The method will return foods for that meal that fall in the required ranges for all stats.
+    method that filters through the specified array (Breakfast, Lunch, Dinner, Dessert, Snack) based on the user's specified nutritional needs. The user will be able to choose between the Low, Medium, High, or No Preferences ranges for Caloric Value, Fat, Saturated Fat, Carbohydrates, Sugar, Protein, Dietary Fiber, Cholesterol, and Sodium (we will need to decide what these ranges are). The method will return foods for that meal that fall in the required ranges for all stats.
     """
+    filtered_arr = []
+    for value in arr:
+        cal = check_range(value, 'caloric_value')
+        fat = check_range(value, 'fat')
+        sat_fat = check_range(value, 'saturated_fat')
+        carbs = check_range(value, 'carbohydrates')
+        sugar = check_range(value, 'sugar')
+        protein = check_range(value, 'protein')
+        di_fiber = check_range(value, 'dietary_fiber')
+        chol = check_range(value, 'cholesterol')
+        sodium = check_range(value, 'sodium')
+        if cal == need and fat == need and sat_fat == need and carbs == need and sugar == need and protein == need and di_fiber == need and chol == need and sodium == need:
+            filtered_arr.append(value)
+    return filtered_arr
+
 def verify_recipe():
     """
     Method that takes the foods in a recipe and their amounts and verifies whether the recipe meets all specified dietary requirements. The input will be the foods, the grams of each food, and the specified range for each nutritional stat. The ranges may differ from the Filter_meal ranges, since the amounts are based on literal amounts rather than simply the 100 g definition. This will return a boolean indicating whether the food meets the requirements, as well as an array of which requirements were violated. 
