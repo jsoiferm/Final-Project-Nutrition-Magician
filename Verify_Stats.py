@@ -17,7 +17,6 @@ def filter_meal(arr, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, p
         sodium = check_range(value, 'sodium')
         if cal == cal_need and fat == fat_need and sat_fat == sat_fat_need and carbs == carbs_need and sugar == sugar_need and protein == protein_need and di_fiber == di_fiber_need and chol == chol_need and sodium == sodium_need:
             filtered_arr.append(value)
-    print(filtered_arr)
     return filtered_arr
 
 def verify_recipe(recipe, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need):
