@@ -41,7 +41,6 @@ def read_and_store_data():
             dessert_array.append(food_object)
         else:
             snack_array.append(food_object)
-    return
 
 def food_exists(food):
     """"
