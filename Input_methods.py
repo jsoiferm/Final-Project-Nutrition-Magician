@@ -4,6 +4,7 @@ def meal_inputs():
     """
     print("What type of meal would you like to eat?")
 
+    # Assertion error for calories
     valid = False
     while valid == False:
         try:
@@ -13,8 +14,16 @@ def meal_inputs():
         except AssertionError as a:
             print("hi", a)
 
-    print("Please enter your range for sodium in your {mealtype} meal")
     low, medium, high = input().split
+    
+    valid = False
+    while valid == False:
+        try:
+            range = input("Please enter your range for sodium in your meal:")
+            assert nutrition_range == "low"
+            valid = True
+        except AssertionError as a:
+            print("hi", a)
 
     print("Please enter your range for carbohydrates in your {mealtype} meal")
     low, medium, high = input().split
