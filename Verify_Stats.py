@@ -1,6 +1,6 @@
 import Foods_data
 import Classes
-def filter_meal(arr, need):
+def filter_meal(arr, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need): #these are "Low", "Medium", or "High", not numbers
     """
     method that filters through the specified array (Breakfast, Lunch, Dinner, Dessert, Snack) based on the user's specified nutritional needs. The user will be able to choose between the Low, Medium, High, or No Preferences ranges for Caloric Value, Fat, Saturated Fat, Carbohydrates, Sugar, Protein, Dietary Fiber, Cholesterol, and Sodium (we will need to decide what these ranges are). The method will return foods for that meal that fall in the required ranges for all stats.
     """
@@ -15,7 +15,7 @@ def filter_meal(arr, need):
         di_fiber = check_range(value, 'dietary_fiber')
         chol = check_range(value, 'cholesterol')
         sodium = check_range(value, 'sodium')
-        if cal == need and fat == need and sat_fat == need and carbs == need and sugar == need and protein == need and di_fiber == need and chol == need and sodium == need:
+        if cal == cal_need and fat == fat_need and sat_fat == sat_fat_need and carbs == carbs_need and sugar == sugar_need and protein == protein_need and di_fiber == di_fiber_need and chol == chol_need and sodium == sodium_need:
             filtered_arr.append(value)
     return filtered_arr
 
