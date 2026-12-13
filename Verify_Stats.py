@@ -92,7 +92,9 @@ def check_range(food, stat):
         elif food.sodium >= 1.5:
             r = "High"
     return r
-def calculate_stat_by_food_amount():
+def calculate_stat_by_food_amount(food_amt, stat): #both numebrs here
     """
     Helper method for Verify_recipe for calculating each nutritional stat based on food amount specified. 
     """
+    stat_num = (food_amt*stat)/100
+    return stat_num
