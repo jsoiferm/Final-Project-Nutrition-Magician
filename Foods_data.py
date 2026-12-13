@@ -1,10 +1,15 @@
 import pandas as pd
 
 breakfast_array = []
+breakfast_names = []
 lunch_array = []
+lunch_names = []
 dinner_array = []
+dinner_names = []
 dessert_array = []
+dessert_names = []
 snack_array = []
+snack_names = []
 
 def read_and_store_data():
     """"
@@ -33,15 +38,20 @@ def read_and_store_data():
             food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
             
             if food_type == 'Breakfast':
-                breakfast_array.append(food_object)
+                breakfast_array.append(food_object.food)
+                breakfast_names.append(food_name)
             elif food_type == 'Lunch':
-                lunch_array.append(food_object)
+                lunch_array.append(food_object.food)
+                lunch_names.append(food_name)
             elif food_type == 'Dinner':
-                dinner_array.append(food_object)
+                dinner_array.append(food_object.food)
+                dinner_names.append(food_name)
             elif food_type == 'Dessert':
-                dessert_array.append(food_object)
+                dessert_array.append(food_object.food)
+                dessert_names.append(food_name)
             else:
-                snack_array.append(food_object)
+                snack_array.append(food_object.food)
+                snack_names.append(food_name)
         return
     except FileNotFoundError as e:
         print("Error: ", e)
@@ -56,4 +66,4 @@ def food_exists(food):
     global dessert_array
     global snack_array
     food = str.lower(food)
-    return food in breakfast_array or food in lunch_array or food in dinner_array or food in dessert_array or food in snack_array
+    return food in breakfast_names or food in lunch_names or food in dinner_names or food in dessert_names or food in snack_names
