@@ -42,10 +42,7 @@ def verify_recipe(recipe, cal_need, fat_need, sat_fat_need, carbs_need, sugar_ne
             else:
                 valid.append(False)
                 invalid.append[value]
-    for value in valid:
-        if valid[value] == False:
-            return False
-    return True
+    return invalid
     
 
 def check_range(food, stat):
