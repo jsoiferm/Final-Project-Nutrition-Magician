@@ -14,39 +14,12 @@ def meal_inputs(mealtype):
     """
     Provides the user with prompts to enter their nutritional range preferences, with proper exception handling. Returns these range preferences for each category to be passed in as input to the create function. 
     """
-    print("What type of meal would you like to eat?")
-
-    # Assertion error for calories
-    valid = False
-    while valid == False:
-        try:
-            range = input("Please enter your range for calories in your meal:")
-            assert nutrition_range == "low"
-            valid = True
-        except AssertionError as a:
-            print("hi", a)
-
-    print("Please enter your nutritional range preferences for your {mealtype} in terms of 'low', 'medium', and 'high'.")
-    print("Please enter your range for calories in your {mealtype}")
-    low, medium, high = input().split
-
-    print("Please enter your range for sodium in your {mealtype}")
-    low, medium, high = input().split
-    
-    valid = False
-    while valid == False:
-        try:
-            range = input("Please enter your range for sodium in your meal:")
-            assert nutrition_range == "low"
-            valid = True
-        except AssertionError as a:
-            print("hi", a)
-
-    print("Please enter your range for carbohydrates in your {mealtype}")
-    low, medium, high = input().split
-
-    print("Please enter your range for calories in your {mealtype}")
-    low, medium, high = input().split
+    print(f"Please enter your nutritional range preferences for your {mealtype}. Please enter either low, medium, or high for each nutritional stat.")
+    inputs = []
+    stats = ["Calories", "Fat", "Saturated Fat", "Carbohydrates", "Sugar", "Protein", "Dietary Fiber", "Cholesterol", "Sodium"]
+    for stat in stats:
+        inputs.append(inputs_helper(mealtype, stat))
+    return inputs
 
 def recipe_inputs():
     """
