@@ -17,17 +17,14 @@ def filter_meal(arr, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, p
         sodium = check_range(value, 'sodium')
         if cal == cal_need and fat == fat_need and sat_fat == sat_fat_need and carbs == carbs_need and sugar == sugar_need and protein == protein_need and di_fiber == di_fiber_need and chol == chol_need and sodium == sodium_need:
             filtered_arr.append(value)
-    print(filtered_arr)
     return filtered_arr
 
-def verify_recipe(recipe, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need):
+def verify_recipe(foods, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need):
     """
     Method that takes the foods in a recipe and their amounts and verifies whether the recipe meets all specified dietary requirements. The input will be the foods, the grams of each food, and the specified range for each nutritional stat. The ranges may differ from the Filter_meal ranges, since the amounts are based on literal amounts rather than simply the 100 g definition. This will return a boolean indicating whether the food meets the requirements, as well as an array of which requirements were violated. 
     """
-    arr = recipe.foods
-    valid = []
     invalid = []
-    for value in arr:
+    for value in foods:
             cal = check_range(value, 'caloric_value')
             fat = check_range(value, 'fat')
             sat_fat = check_range(value, 'saturated_fat')
@@ -38,14 +35,10 @@ def verify_recipe(recipe, cal_need, fat_need, sat_fat_need, carbs_need, sugar_ne
             chol = check_range(value, 'cholesterol')
             sodium = check_range(value, 'sodium')
             if cal == cal_need and fat == fat_need and sat_fat == sat_fat_need and carbs == carbs_need and sugar == sugar_need and protein == protein_need and di_fiber == di_fiber_need and chol == chol_need and sodium == sodium_need:
-                valid.append(True)
+                pass
             else:
-                valid.append(False)
-                invalid.append[value]
-    for value in valid:
-        if valid[value] == False:
-            return False
-    return True
+                invalid.append(value)
+    return invalid
     
 
 def check_range(food, stat):

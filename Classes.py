@@ -11,41 +11,19 @@ class Meal:
         for food in self.foods:
             foods_str+=food.name+" "
         return f"Your {self.meal_type} has the following foods: {foods_str}"
-    def get_nutritional_stat(self, food, stat):
-        index = self.foods.index(food)
-        if stat == "caloric_value":
-            return self.foods[index].caloric_value
-        elif stat == "fat":
-            return self.foods[index].fat
-        elif stat == "saturated_fat":
-            return self.foods[index].saturated_fat
-        elif stat == "carbohydrates":
-            return self.foods[index].carbohydrates
-        elif stat == "sugar":
-            return self.foods[index].sugar
-        elif stat == "protein":
-            return self.foods[index].protein
-        elif stat == "dietary_fiber":
-            return self.foods[index].dietary_fiber
-        elif stat == "cholesterol":
-            return self.foods[index].cholesterol
-        else:
-            return self.foods[index].sodium
     def get_nutritional_range(self, stat):
         return self.nutritional_requirements[stat]  
     def get_all_nutritional_stats(self):
         for food in self.foods:
             print(food)
-    def get_nutritional_stats(self, food):
-        print(food)
     def __len__(self):
         return len(self.foods)
 class Recipe(Meal):
     """
     a subclass of meal representing a recipe. Attributes: recipe_name (user-inputted string), nutritional_requirements (a dictionary specifying the required range for each nutritional stat), Foods (dictionary {string: int}, overrides the Food attribute of the parent class and includes amounts of the foods), nutritional_stats (a dictionary specifying the value for each nutritional stat) Methods: __init__, __str__, get_recipe_name, get_nutritional_stat(stat), get_nutritional_range(stat), get_all_nutritional_stats, get_food_amount(food), rename_recipe(new_name), __len__
     """
-    def __init__(self, meal_type, nutritional_requirements, foods, recipe_name, amounts):
-        super().__init__(meal_type, nutritional_requirements, foods)
+    def __init__(self, nutritional_requirements, foods, recipe_name, amounts):
+        super().__init__("recipe", nutritional_requirements, foods)
         self.recipe_name = recipe_name
         self.amounts = amounts
     def __str__(self):
@@ -93,7 +71,7 @@ class Food:
     A class representing a single food. Attributes: Caloric Value, Fat, Saturated Fat, Carbohydrates, Sugar, Protein, Dietary Fiber, Cholesterol, Sodium, and meal_type (Breakfast, Lunch, Dinner, Dessert, or Snack). Methods: __init__, __str__, getters for each nutritional value, get_meal_type
     """
     def __init__(self, food_name, meal_type, caloric_value, fat, saturated_fat, carbohydrates, sugar, protein, dietary_fiber, cholesterol, sodium):
-        self.name = food_name
+        self.food_name = food_name
         self.caloric_value = caloric_value
         self.fat = fat
         self.saturated_fat = saturated_fat
