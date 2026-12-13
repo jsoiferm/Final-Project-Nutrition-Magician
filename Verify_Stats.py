@@ -26,6 +26,7 @@ def verify_recipe(recipe, cal_need, fat_need, sat_fat_need, carbs_need, sugar_ne
     """
     arr = recipe.foods
     valid = []
+    invalid = []
     for value in arr:
             cal = check_range(value, 'caloric_value')
             fat = check_range(value, 'fat')
@@ -40,6 +41,7 @@ def verify_recipe(recipe, cal_need, fat_need, sat_fat_need, carbs_need, sugar_ne
                 valid.append(True)
             else:
                 valid.append(False)
+                invalid.append[value]
     for value in valid:
         if valid[value] == False:
             return False
