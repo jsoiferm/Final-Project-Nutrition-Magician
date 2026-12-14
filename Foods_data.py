@@ -1,4 +1,5 @@
 import pandas as pd
+import Classes
 
 breakfast_array = []
 breakfast_names = []
@@ -35,7 +36,7 @@ def read_and_store_data():
             dietary_fiber = str(fooddoc.iloc[i, 10])
             cholesterol = str(fooddoc.iloc[i, 11])
             sodium = str(fooddoc.iloc[i, 12])
-            food_object = (food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
+            food_object = Classes.Food(food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
             
             if food_type == 'Breakfast':
                 breakfast_array.append(food_object.food)
