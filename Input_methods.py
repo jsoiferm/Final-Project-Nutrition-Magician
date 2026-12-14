@@ -1,25 +1,25 @@
 import Classes
 
-def inputs_helper(mealtype, stat):
+def inputs_helper(stat):
     valid = False
     while valid == False:
-        response = input(f"Please enter your range for {stat} in your {mealtype}")
+        response = input(f"Please enter your range for {stat} in your meals")
         if response.lower().strip() != 'low' and response.lower().strip() != 'medium' and response.lower().strip() != 'high':
             print("Response must be either low, medium, or high")
         else:
             valid = True
     return response
 
-def meal_inputs(mealtype):
+def meal_inputs():
     """
     Provides the user with prompts to enter their nutritional range preferences, with proper exception handling. Returns these range preferences for each category to be passed in as input to the create function. 
     """
-    meal_type = mealtype
-    print(f"Please enter your nutritional range preferences for your {meal_type}. Please enter either low, medium, or high for each nutritional stat.")
+    print(f"Please enter your nutritional range preferences for your meals. Please enter either low, medium, or high for each nutritional stat.")
     inputs = []
     stats = ["Calories", "Fat", "Saturated Fat", "Carbohydrates", "Sugar", "Protein", "Dietary Fiber", "Cholesterol", "Sodium"]
     for stat in stats:
-        inputs.append(inputs_helper(meal_type, stat))
+        inputs.append(inputs_helper(stat))
+    print(inputs)
     return inputs
 
 def recipe_inputs():
@@ -30,7 +30,7 @@ def recipe_inputs():
     stat_inputs = []
     stats =["Calories", "Fat", "Saturated Fat", "Carbohydrates", "Sugar", "Protein", "Dietary Fiber", "Cholesterol", "Sodium"]
     for stat in stats:
-        stat_inputs.append(inputs_helper("recipe", stat))
+        stat_inputs.append(inputs_helper(stat))
     foods_and_amounts = {}
     while True:
         addStop = ""
@@ -43,7 +43,7 @@ def recipe_inputs():
             valid = False
             while valid == False:
                 try:
-                    amount = int(input("Please type the amount of the ingredient, in grams, you want in the recipe"))
+                    amount = float(input("Please type the amount of the ingredient, in grams, you want in the recipe"))
                     if amount <= 0:
                         raise ValueError()
                     valid = True

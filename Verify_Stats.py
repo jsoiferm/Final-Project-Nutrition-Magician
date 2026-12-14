@@ -15,8 +15,8 @@ def filter_meal(arr, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, p
         di_fiber = check_range(food, 'dietary_fiber')
         chol = check_range(food, 'cholesterol')
         sodium = check_range(food, 'sodium')
-        return cal == cal_need and fat == fat_need and sat_fat == sat_fat_need and carbs == carbs_need and sugar == sugar_need and protein == protein_need and di_fiber == di_fiber_need and chol == chol_need and sodium == sodium_need
-    filtered_arr = filter(filter_meal_helper, arr)
+        return cal.lower() == cal_need.lower() and fat.lower() == fat_need.lower() and sat_fat.lower() == sat_fat_need.lower() and carbs.lower() == carbs_need.lower() and sugar.lower() == sugar_need.lower() and protein.lower() == protein_need.lower() and di_fiber.lower() == di_fiber_need.lower() and chol.lower() == chol_need.lower() and sodium.lower() == sodium_need.lower()
+    filtered_arr = list(filter(filter_meal_helper, arr))
     return filtered_arr
 
 def verify_recipe(foods, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need):
@@ -34,7 +34,7 @@ def verify_recipe(foods, cal_need, fat_need, sat_fat_need, carbs_need, sugar_nee
             di_fiber = check_range(value, 'dietary_fiber')
             chol = check_range(value, 'cholesterol')
             sodium = check_range(value, 'sodium')
-            if cal == cal_need and fat == fat_need and sat_fat == sat_fat_need and carbs == carbs_need and sugar == sugar_need and protein == protein_need and di_fiber == di_fiber_need and chol == chol_need and sodium == sodium_need:
+            if cal.lower() == cal_need.lower() and fat.lower() == fat_need.lower() and sat_fat.lower() == sat_fat_need.lower() and carbs.lower() == carbs_need.lower() and sugar.lower() == sugar_need.lower() and protein.lower() == protein_need.lower() and di_fiber.lower() == di_fiber_need.lower() and chol.lower() == chol_need.lower() and sodium.lower() == sodium_need.lower():
                 pass
             else:
                 invalid.append(value)
