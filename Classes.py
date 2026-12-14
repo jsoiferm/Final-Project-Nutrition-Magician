@@ -7,9 +7,13 @@ class Meal:
         self.nutritional_requirements = nutritional_requirements
         self.foods = foods
     def __str__(self):
-        foods_str = ""
-        for food in self.foods:
-            foods_str+=food.name+" "
+        if len(self.foods) == 0:
+            foods_str = "No foods met your nutrition requirements for this meal"
+        for food in self.breakfast.foods:
+            if self.foods.index(food) != self.foods.index(self.foods[len(self.breakfast.foods)-1]):
+                foods_str+=food.food_name+", "
+            else:
+                foods_str+=food.food_name
         return f"Your {self.meal_type} has the following foods: {foods_str}"
     def get_nutritional_range(self, stat):
         return self.nutritional_requirements[stat]  
@@ -27,9 +31,9 @@ class Recipe(Meal):
         self.recipe_name = recipe_name
         self.amounts = amounts
     def __str__(self):
-        foods_str = ""
+        foods_str = "\n"
         for i in range(len(self.foods)):
-            foods_str+=f"{self.amounts[i]} of {self.foods[i]}/n"
+            foods_str+=f"{self.amounts[i]} g of {self.foods[i]}\n"
         return f"Your recipe {self.recipe_name} has the following ingredients: {foods_str}"
     def get_food_amount(self, food):
         index = self.foods.index(food)
@@ -49,20 +53,45 @@ class Meal_Plan:
         self.meal_plan_name = meal_plan_name
     def __str__(self):
         breakfast_foods_str = ""
+        if len(self.breakfast.foods) == 0:
+            breakfast_foods_str = "No breakfast foods met your nutrition requirements"
         for food in self.breakfast.foods:
-            breakfast_foods_str+=food.name+" "
+            if self.breakfast.foods.index(food) != self.breakfast.foods.index(self.breakfast.foods[len(self.breakfast.foods)-1]):
+                breakfast_foods_str+=food.food_name+", "
+            else:
+                breakfast_foods_str+=food.food_name
         lunch_foods_str = ""
+        if len(self.lunch.foods) == 0:
+            lunch_foods_str = "No lunch foods met your nutrition requirements"
         for food in self.lunch.foods:
-            lunch_foods_str+=food.name+" "
+            if self.lunch.foods.index(food) != self.lunch.foods.index(self.lunch.foods[len(self.lunch.foods)-1]):
+                lunch_foods_str+=food.food_name+", "
+            else:
+                lunch_foods_str+=food.food_name
         dinner_foods_str = ""
+        if len(self.dinner.foods) == 0:
+            dinner_foods_str = "No dinner foods met your nutrition requirements"
         for food in self.dinner.foods:
-            dinner_foods_str+=food.name+" "
+            if self.dinner.foods.index(food) != self.dinner.foods.index(self.dinner.foods[len(self.dinner.foods)-1]):
+                dinner_foods_str+=food.food_name+", "
+            else:
+                dinner_foods_str+=food.food_name
         snack_foods_str = ""
+        if len(self.snack.foods) == 0:
+            snack_foods_str = "No snack foods met your nutrition requirements"
         for food in self.snack.foods:
-            snack_foods_str+=food.name+" "
+            if self.snack.foods.index(food) != self.snack.foods.index(self.snack.foods[len(self.snack.foods)-1]):
+                snack_foods_str+=food.food_name+", "
+            else:
+                snack_foods_str+=food.food_name
         dessert_foods_str = ""
+        if len(self.dessert.foods) == 0:
+            dessert_foods_str = "No dessert foods met your nutrition requirements"
         for food in self.dessert.foods:
-            dessert_foods_str+=food.name+" "
+            if self.dessert.foods.index(food) != self.dessert.foods.index(self.dessert.foods[len(self.dessert.foods)-1]):
+                dessert_foods_str+=food.food_name+", "
+            else:
+                dessert_foods_str+=food.food_name
         return f"Your meal plan {self.meal_plan_name}: \nBreakfast: {breakfast_foods_str}\nLunch: {lunch_foods_str}\nDinner: {dinner_foods_str}\nDessert: {dessert_foods_str}\nSnack: {snack_foods_str}"
     def rename_meal_plan(self, new_name):
         self.meal_plan_name = new_name
@@ -83,4 +112,8 @@ class Food:
         self.sodium = sodium
         self.meal_type = meal_type
     def __str__(self):
-        return f'Food: {self.food.name}\nStats (per 100 grams):\nCaloric Value: {self.food.caloric_value}\nFat: {self.food.fat}\nSaturated Fat: {self.food.saturated_fat}\nCarbohydrates: {self.food.carbohydrates}\nSugar: {self.food.sugar}\nProtein: {self.food.protein}\nDietary Fiber: {self.food.dietary_fiber}\nCholesterol: {self.food.cholesterol}\nSodium: {self.food.sodium}'
+        return f'Food: {self.food_name}\nStats (per 100 grams):\nCaloric Value: {self.caloric_value}\nFat: {self.fat}\nSaturated Fat: {self.saturated_fat}\nCarbohydrates: {self.carbohydrates}\nSugar: {self.sugar}\nProtein: {self.protein}\nDietary Fiber: {self.dietary_fiber}\nCholesterol: {self.cholesterol}\nSodium: {self.sodium}'
+    def __eq__(self, other):
+        return self.food_name == other.food_name
+    def __lt__(self, other):
+        return self.food_name < other.food_name
