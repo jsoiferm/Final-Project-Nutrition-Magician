@@ -1,5 +1,3 @@
-import Classes
-
 def inputs_helper(stat):
     valid = False
     while valid == False:
