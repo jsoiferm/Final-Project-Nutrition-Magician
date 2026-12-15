@@ -1,5 +1,11 @@
+# foods_data.py
+"""
+This module defines a function for reading all food data into organized lists, and a function for searching up a food
+Module name: foods_data.py
+"""
+
 import pandas as pd
-import Classes
+import classes
 
 breakfast_array = []
 breakfast_names = []
@@ -13,19 +19,26 @@ snack_array = []
 snack_names = []
 all_foods = []
 
+#read_and_store_data
 def read_and_store_data():
     """"
-    Reads the data from the CSV and returns a Breakfast, Lunch, Dinner, Dessert, and Snack array of Food objects. 
+    Reads all food data from the csv file into organized lists that correspond to each meal. 
     """
     try:
-        fooddoc = pd.read_csv('food_data.csv')
+        fooddoc = pd.read_csv('food_data.csv') #Read the CSV file into a pandas dataframe
+        #Specify that we want to append to the arrays defined outside the function
         global all_foods
         global breakfast_array
+        global breakfast_names
         global lunch_array
+        global lunch_names
         global dinner_array 
+        global dinner_names
         global dessert_array
+        global dessert_names
         global snack_array
-        
+        global snack_names
+        #For each food, create the food object after converting to the correct type and storing into attribute variables
         for i in range(fooddoc.shape[0]):
             food_name = str(fooddoc.iloc[i, 0])
             food_type = str(fooddoc.iloc[i, 1])
@@ -38,8 +51,8 @@ def read_and_store_data():
             dietary_fiber = float(fooddoc.iloc[i, 10])
             cholesterol = float(fooddoc.iloc[i, 11])
             sodium = float(fooddoc.iloc[i, 12])
-            food_object = Classes.Food(food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
-            
+            food_object = classes.Food(food_name, food_type, calories, fat, saturated_fat, carbs, sugar, protein, dietary_fiber, cholesterol, sodium)
+            #Put each food into its proper list according to meal type
             if food_type == 'Breakfast':
                 breakfast_array.append(food_object)
                 breakfast_names.append(food_name)
@@ -55,19 +68,29 @@ def read_and_store_data():
             else:
                 snack_array.append(food_object)
                 snack_names.append(food_name)
-            all_foods = breakfast_array + lunch_array + dinner_array + dessert_array + snack_array
+            all_foods = breakfast_array + lunch_array + dinner_array + dessert_array + snack_array #Update the all_foods list
         return
-    except FileNotFoundError as e:
+    except FileNotFoundError as e: #Catch the FileNotFoundError in case the csv file is not there. 
         print("Error: ", e)
-
+#food_exists
 def food_exists(food):
     """"
-    Method for looking up whether a food exists in any of the five arrays. Returns a boolean. 
+    Function for looking up whether a food exists in any of the five name arrays
+
+    Parameters:
+
+    food(string): the name of the food that is being searched up
+
+    Returns:
+
+    (boolean): whether or not the food was found
     """
-    global breakfast_array
-    global lunch_array
-    global dinner_array 
-    global dessert_array
-    global snack_array
+    #Specify that we want to use the lists from outside the function itself
+    global breakfast_names
+    global lunch_names
+    global dinner_names
+    global dessert_names
+    global snack_names
+    #Convert food to lowercase, then check if the food is in any of the arrays to determine if it exists
     food = str.lower(food)
     return food in breakfast_names or food in lunch_names or food in dinner_names or food in dessert_names or food in snack_names
