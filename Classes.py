@@ -7,10 +7,11 @@ class Meal:
         self.nutritional_requirements = nutritional_requirements
         self.foods = foods
     def __str__(self):
+        foods_str = ""
         if len(self.foods) == 0:
             foods_str = "No foods met your nutrition requirements for this meal"
-        for food in self.breakfast.foods:
-            if self.foods.index(food) != self.foods.index(self.foods[len(self.breakfast.foods)-1]):
+        for food in self.foods:
+            if self.foods.index(food) != self.foods.index(self.foods[len(self.foods)-1]):
                 foods_str+=food.food_name+", "
             else:
                 foods_str+=food.food_name

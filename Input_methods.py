@@ -57,7 +57,7 @@ def view_meal_plan_inputs(meal_plans):
     """
     Provides the user with prompts to enter which meal plan and what details they want to view.
     """
-    if meal_plans.length == 0:
+    if len(meal_plans) == 0:
         print("No meal plans to view at this time.")
         return None
     valid = False
@@ -72,7 +72,7 @@ def view_meal_plan_inputs(meal_plans):
             print(meal_plans[i])
             valid = True
         except ValueError as e:
-            print("Error: Option must be a number 1-5")
+            print("Error: Option must be a number between 1 and the number of meal plans, inclusive")
     valid = False
     while valid == False:
         try:
@@ -106,35 +106,38 @@ def view_meal_plan_inputs(meal_plans):
             meal = meal_plans[plan_num-1].dessert
         else:
             meal = meal_plans[plan_num-1].snack
-        valid = False
-        while valid == False:
-            try:
-                print("Please choose from one of the below options:")
-                print("1. View meal summary")
-                print("2. View number of foods")
-                print("3. View nutritional ranges")
-                print("4. View nutritional stats")
-                response2 = int(input("Which option do you choose? (enter number)"))
-                if response2 < 1 or response2 > 4:
-                    raise ValueError("Option must be a number 1-6")
-                valid = True
-            except ValueError as e:
-                print("Error: ", e)
-        if response2 == 1:
-            print(meal)
-        elif response2 == 2:
-            print(f"Number of foods in this meal: {len(meal)}")
-        elif response2 == 3:
-            stats = ["Calories", "Fat", "Saturated Fat", "Carbohydrates", "Sugar", "Protein", "Dietary Fiber", "Cholesterol", "Sodium"]
-            for stat in stats:
-                print(f"{stat}: {meal.get_nutritional_range(stat)}")
+        if len(meal.foods) != 0:
+            valid = False
+            while valid == False:
+                try:
+                    print("Please choose from one of the below options:")
+                    print("1. View meal summary")
+                    print("2. View number of foods")
+                    print("3. View nutritional ranges")
+                    print("4. View nutritional stats")
+                    response2 = int(input("Which option do you choose? (enter number)"))
+                    if response2 < 1 or response2 > 4:
+                        raise ValueError("Option must be a number 1-6")
+                    valid = True
+                except ValueError as e:
+                    print("Error: ", e)
+            if response2 == 1:
+                print(meal)
+            elif response2 == 2:
+                print(f"Number of foods in this meal: {len(meal)}")
+            elif response2 == 3:
+                stats = ["Calories", "Fat", "Saturated Fat", "Carbohydrates", "Sugar", "Protein", "Dietary Fiber", "Cholesterol", "Sodium"]
+                for stat in stats:
+                    print(f"{stat}: {meal.get_nutritional_range(stat)}")
+            else:
+                meal.get_all_nutritional_stats()
         else:
-            meal.get_all_nutritional_stats()
+            print("This meal does not have any foods that meet your nutritional requirements")
 def view_recipe_inputs(recipes):
     """
     Provides the user with prompts to enter which recipe and what details they want to view
     """
-    if recipes.length == 0:
+    if len(recipes) == 0:
         print("No recipes to view at this time.")
         return None
     valid = False
@@ -151,19 +154,19 @@ def view_recipe_inputs(recipes):
                 recipe = recipes[r_num-1]
                 valid = True
             except ValueError as e:
-                print("Error: Option must be a number 1-5")
+                print("Error: Option must be a number between 1 and the number of recipes, inclusive")
+    valid = False
+    while valid == False:
         try:
             print("Please choose from one of the below options:")
             print("1. Rename Recipe")
             print("2. View Recipe Summary")
             print("3. View number of ingredients")
             print("4. View nutritional ranges")
-            print("5. View nutritional stats")
-            print("6. View ingredient amounts")
+            print("5. View ingredient amounts")
             response = int(input("Which option do you choose?"))
-            if response < 1 or response > 6:
-                raise ValueError("Option must be a number 1-6")
-            
+            if response < 1 or response > 5:
+                raise ValueError("Option must be a number 1-5")
             valid = True
         except ValueError as e:
             print("Error: ", e)
@@ -180,8 +183,6 @@ def view_recipe_inputs(recipes):
         stats = ["Calories", "Fat", "Saturated Fat", "Carbohydrates", "Sugar", "Protein", "Dietary Fiber", "Cholesterol", "Sodium"]
         for stat in stats:
             print(f"{stat}: {recipe.get_nutritional_range(stat)}")
-    elif response == 5:
-        recipe.get_all_nutritional_stats()
     else:
         for food in recipe.foods:
             print(f"{food}: {recipe.get_food_amount(food)} grams")
