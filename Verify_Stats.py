@@ -1,8 +1,35 @@
+# verify_stats.py
+"""
+This module contains methods for checking the nutritional stats of foods for meals and recipes
+Module name: verify_stats.py
+"""
+#filter_meal
 def filter_meal(arr, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need): #these are "Low", "Medium", or "High", not numbers
     """
-    method that filters through the specified array (Breakfast, Lunch, Dinner, Dessert, Snack) based on the user's specified nutritional needs. The user will be able to choose between the Low, Medium, High, or No Preferences ranges for Caloric Value, Fat, Saturated Fat, Carbohydrates, Sugar, Protein, Dietary Fiber, Cholesterol, and Sodium (we will need to decide what these ranges are). The method will return foods for that meal that fall in the required ranges for all stats.
+    Function that filters through the specified array (Breakfast, Lunch, Dinner, Dessert, Snack) based on the user's specified nutritional needs and gives back only the foods that meet their requirements
+
+    Parameters:
+
+    arr (list of Foods): the list of either Breakfast, Lunch, Dinner, Dessert, or Snack foods
+    cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need (string): each either low, medium, or high
+
+    Returns:
+
+    list (Food): the list of Foods that meet the specified nutritional requirements
     """
     def filter_meal_helper(food):
+        """
+        Helper function that determines if a food meets all nutritional requirements
+
+        Parameters:
+
+        food (Food): the food being checked
+
+        Returns:
+
+        (boolean): whether or not the food meets the nutritional requirements
+        """
+        #For each stat, get the range the food is in
         cal = check_range(food, 'caloric_value')
         fat = check_range(food, 'fat')
         sat_fat = check_range(food, 'saturated_fat')
@@ -12,16 +39,23 @@ def filter_meal(arr, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, p
         di_fiber = check_range(food, 'dietary_fiber')
         chol = check_range(food, 'cholesterol')
         sodium = check_range(food, 'sodium')
+        #If any of the stats do not meet the nutritional requirements, return false, otherwise true
         return cal.lower() == cal_need.lower() and fat.lower() == fat_need.lower() and sat_fat.lower() == sat_fat_need.lower() and carbs.lower() == carbs_need.lower() and sugar.lower() == sugar_need.lower() and protein.lower() == protein_need.lower() and di_fiber.lower() == di_fiber_need.lower() and chol.lower() == chol_need.lower() and sodium.lower() == sodium_need.lower()
-    filtered_arr = list(filter(filter_meal_helper, arr))
-    return filtered_arr
-
+    filtered_arr = list(filter(filter_meal_helper, arr)) #filter through the array of foods for foods that meet all nutritional requirements
+    return filtered_arr 
+#verify_recipe
 def verify_recipe(foods, cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need):
     """
-    Method that takes the foods in a recipe and their amounts and verifies whether the recipe meets all specified dietary requirements. The input will be the foods, the grams of each food, and the specified range for each nutritional stat. The ranges may differ from the Filter_meal ranges, since the amounts are based on literal amounts rather than simply the 100 g definition. This will return a boolean indicating whether the food meets the requirements, as well as an array of which requirements were violated. 
+    Method that takes the foods in a recipe and leaves the foods that do not meet the nutritional requirements.
+
+    Parameters:
+
+    foods (list of Foods): the list of foods that need to be verified.
+    cal_need, fat_need, sat_fat_need, carbs_need, sugar_need, protein_need, di_fiber_need, chol_need, sodium_need (string): each either low, medium, or high
     """
     invalid = []
     for value in foods:
+            #For each food, for each stat, check if the stat meets the requirement
             cal = check_range(value, 'caloric_value')
             fat = check_range(value, 'fat')
             sat_fat = check_range(value, 'saturated_fat')
@@ -34,14 +68,23 @@ def verify_recipe(foods, cal_need, fat_need, sat_fat_need, carbs_need, sugar_nee
             if cal.lower() == cal_need.lower() and fat.lower() == fat_need.lower() and sat_fat.lower() == sat_fat_need.lower() and carbs.lower() == carbs_need.lower() and sugar.lower() == sugar_need.lower() and protein.lower() == protein_need.lower() and di_fiber.lower() == di_fiber_need.lower() and chol.lower() == chol_need.lower() and sodium.lower() == sodium_need.lower():
                 pass
             else:
-                invalid.append(value)
-    return invalid
-    
-
+                invalid.append(value) #Add any foods that violate at least one requirement to the invalid list
+    return invalid #Return the invalid list
+#check_range
 def check_range(food, stat):
     """
-    A helper method that takes a food and a nutritional stat as input and returns the range it belongs to (Low, Medium, High)
+    A helper function that takes a food and a nutritional stat as input and returns the range it belongs to (Low, Medium, High)
+
+    Parameters:
+
+    food (Food): the food being checked
+    stat (string): the nutritional stat being checked
+
+    Returns:
+
+    r (string): either low, medium, or high
     """
+    #Assign the specified stat to a range based on the value of that stat for the food
     if stat == 'caloric_value':
         if food.caloric_value >= 0 and food.caloric_value < 70:
             r = "Low"
@@ -105,10 +148,4 @@ def check_range(food, stat):
             r = "Medium"
         elif food.sodium >= 0.2:
             r = "High"
-    return r
-def calculate_stat_by_food_amount(food_amt, stat): #both numebrs here
-    """
-    Helper method for Verify_recipe for calculating each nutritional stat based on food amount specified. 
-    """
-    stat_num = (food_amt*stat)/100
-    return stat_num
+    return r #Return the range the stat belongs to for that food
