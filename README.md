@@ -64,11 +64,10 @@ To run the test cases, open the same folder that you unzipped the project into i
 ## Sample Nutritional Stat Values that Give Foods for All 5 Meals (for easy, dynamic testing)
 
 1. All low
-2. All high
-3. All low, except medium sodium
-4. All low, except sugar medium
-5. Low calories, medium fat, medium saturated fat, all other stats low
-6. High calories, high fat, high saturated fat, all other stats low
+2. All low, except medium sodium
+3. All low, except sugar medium
+4. Low calories, medium fat, medium saturated fat, all other stats low
+5. High calories, high fat, high saturated fat, all other stats low
 
 ## Group Members
 
