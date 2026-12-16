@@ -69,6 +69,8 @@ To run the test cases, open the same folder that you unzipped the project into i
 4. Low calories, medium fat, medium saturated fat, all other stats low
 5. High calories, high fat, high saturated fat, all other stats low
 
+NOTE: To see foods that can be inputted for recipes, you can open the food_data.csv, which lists all foods in the dataset. 
+
 ## Group Members
 
 1. Alex Nemirovsky- anemirov@stevens.edu, 20023805
@@ -77,9 +79,9 @@ To run the test cases, open the same folder that you unzipped the project into i
 
 ## Group Contributions
 
-Alex- verify_stats module, Pytests, general debugging and fixes, testing
-Jared- classes and create module, main file, fixing other modules, testing
-Sofia- foods_data module, input_methods module, video script, general debugging
+- Alex- verify_stats module, Pytests, general debugging and fixes, testing
+- Jared- classes and create module, main file, fixing other modules, testing
+- Sofia- foods_data module, input_methods module, video script, general debugging
 
 NOTE: a lot of the code was written collaboratively, with frequent discussion throughout our time working on the project.
 
