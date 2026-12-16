@@ -2,6 +2,8 @@ import pytest
 import foods_data
 import verify_stats
 
+foods_data.read_and_store_data()
+
 @pytest.fixture
 def sampledata1():
     return foods_data.breakfast_array[0], 'carbohydrates'
